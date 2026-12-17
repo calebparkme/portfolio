@@ -51,7 +51,7 @@ function Thumb({ photo }: { photo: GalleryPhoto }) {
     const image = ref.current;
     if (!image || !window.matchMedia("(hover: none)").matches) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setCentered(entry.isIntersecting),
+      (entries) => setCentered(entries[entries.length - 1].isIntersecting),
       { rootMargin: "-35% 0px -35% 0px" },
     );
     observer.observe(image);
