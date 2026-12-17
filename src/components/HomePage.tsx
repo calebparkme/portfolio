@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Gallery from "@/components/Gallery";
+import Film from "@/components/Film";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { getDictionary } from "@/dictionaries";
@@ -19,6 +20,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <Hero dict={dict.hero} photos={gallery.photos} />
         <About dict={dict.about} photos={gallery.photos} />
         <Gallery dict={dict.gallery} data={gallery} />
+        <Film dict={dict.film} />
         <Contact dict={dict.contact} />
       </main>
       <Footer dict={dict.footer} />

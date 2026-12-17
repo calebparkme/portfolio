@@ -51,6 +51,12 @@ const ko: Dictionary = {
     moreLabel: "더 보기",
     viewOnInstagram: "인스타그램에서 보기",
   },
+  film: {
+    kicker: "Film",
+    title: "Chasing Steelhead",
+    description: "눈 내리는 강, 스틸헤드를 찾아서",
+    playLabel: "재생",
+  },
   contact: {
     kicker: "Contact",
     heading: "함께 이야기 나누고 싶다면 언제든 연락 주세요.",
