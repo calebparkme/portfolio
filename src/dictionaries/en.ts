@@ -43,10 +43,6 @@ const en: Dictionary = {
       "And I record it.",
     ],
   },
-  story: {
-    kicker: "Story",
-    viewOnInstagram: "View on Instagram",
-  },
   gallery: {
     kicker: "Gallery",
     closeLabel: "Close",

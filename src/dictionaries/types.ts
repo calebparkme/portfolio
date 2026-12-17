@@ -23,10 +23,6 @@ export type Dictionary = {
     heading: string[];
     body: string[];
   };
-  story: {
-    kicker: string;
-    viewOnInstagram: string;
-  };
   gallery: {
     kicker: string;
     closeLabel: string;

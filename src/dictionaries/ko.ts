@@ -43,10 +43,6 @@ const ko: Dictionary = {
       "그리고 그것들을 기록합니다.",
     ],
   },
-  story: {
-    kicker: "Story",
-    viewOnInstagram: "인스타그램에서 보기",
-  },
   gallery: {
     kicker: "Gallery",
     closeLabel: "닫기",
