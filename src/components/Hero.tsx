@@ -50,7 +50,7 @@ export default function Hero({
           ))}
         </p>
         {photo && sentence && (
-          <div className="mt-8 max-w-xs border-l border-white/50 pl-4 text-sm leading-relaxed text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] lg:absolute lg:right-10 lg:bottom-28 lg:mt-0 xl:max-w-sm">
+          <div className="mt-8 max-w-xs [@media(max-height:479px)]:hidden border-l border-white/50 pl-4 text-sm leading-relaxed text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] lg:absolute lg:right-10 lg:bottom-28 lg:mt-0 xl:max-w-sm">
             <p>{sentence}</p>
             <button
               type="button"
