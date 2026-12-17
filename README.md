@@ -30,4 +30,5 @@ GitHub Pages에 배포합니다. 저장소 Settings → Pages → Source를
 
 - 소개 문구: `src/components/Hero.tsx`, `src/components/About.tsx`
 - 갤러리 사진: `public/gallery/`에 추가하고 `src/data/gallery.ts`에 항목 추가
+- 영상(Film 섹션): 영상 ID는 `src/components/Film.tsx`, 제목·설명은 `src/dictionaries/en.ts`·`ko.ts`의 `film`, 포스터는 `public/film/`
 - 연락처 링크: `src/components/Contact.tsx`

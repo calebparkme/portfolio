@@ -31,6 +31,12 @@ export type Dictionary = {
     moreLabel: string;
     viewOnInstagram: string;
   };
+  film: {
+    kicker: string;
+    title: string;
+    description: string;
+    playLabel: string;
+  };
   contact: {
     kicker: string;
     heading: string;

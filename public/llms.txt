@@ -8,9 +8,10 @@ This site is available in English (default) and Korean.
 
 ## Site sections
 
-- [Home](https://calebpark.org/) — Hero introduction and video
+- [Home](https://calebpark.org/) — Hero introduction
 - [About](https://calebpark.org/#about) — Background and personal statement
 - [Gallery](https://calebpark.org/#gallery) — Photography portfolio
+- [Film](https://calebpark.org/#film) — Chasing Steelhead, a short film that plays on request
 - [Contact](https://calebpark.org/#contact) — Ways to get in touch
 - [한국어 버전 (Korean version)](https://calebpark.org/ko/)
 

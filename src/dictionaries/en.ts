@@ -51,6 +51,12 @@ const en: Dictionary = {
     moreLabel: "Load more",
     viewOnInstagram: "View on Instagram",
   },
+  film: {
+    kicker: "Film",
+    title: "Chasing Steelhead",
+    description: "A snowy river, in search of steelhead",
+    playLabel: "Play",
+  },
   contact: {
     kicker: "Contact",
     heading: "Feel free to reach out if you'd like to talk.",
