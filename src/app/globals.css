@@ -23,3 +23,13 @@ body {
 section[id] {
   scroll-margin-top: 4.5rem;
 }
+
+html:lang(ko) body {
+  word-break: keep-all;
+}
+
+@media (max-width: 639px) {
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+}
