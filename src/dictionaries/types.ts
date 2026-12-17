@@ -16,6 +16,7 @@ export type Dictionary = {
     kicker: string;
     name: string;
     description: string[];
+    storyLink: string;
   };
   about: {
     kicker: string;

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { withBasePath } from "@/lib/basePath";
 import type { GalleryPhoto } from "@/lib/gallery";
 import { useRandomPhoto } from "@/lib/useRandomPhoto";
+import { firstSentence } from "@/lib/firstSentence";
+import { requestOpenPhoto } from "@/lib/openPhoto";
 import type { Dictionary } from "@/dictionaries/types";
 
 const isLandscape = (photo: GalleryPhoto) => photo.width > photo.height;
@@ -17,6 +19,7 @@ export default function Hero({
 }) {
   const photo = useRandomPhoto("hero", photos, isLandscape);
   const [loaded, setLoaded] = useState(false);
+  const sentence = firstSentence(photo?.caption);
 
   return (
     <section id="top" className="relative flex h-screen w-full items-end overflow-hidden bg-neutral-900">
@@ -46,6 +49,18 @@ export default function Hero({
             </span>
           ))}
         </p>
+        {photo && sentence && (
+          <div className="mt-8 max-w-xs [@media(max-height:479px)]:hidden border-l border-white/50 pl-4 text-sm leading-relaxed text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] lg:absolute lg:right-10 lg:bottom-28 lg:mt-0 xl:max-w-sm">
+            <p>{sentence}</p>
+            <button
+              type="button"
+              onClick={() => requestOpenPhoto(photo.src)}
+              className="mt-2 text-white/85 underline-offset-4 hover:text-white hover:underline"
+            >
+              {dict.storyLink}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

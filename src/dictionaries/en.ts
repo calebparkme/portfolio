@@ -29,6 +29,7 @@ const en: Dictionary = {
       "I love capturing the beauty and abundance of nature through my lens.",
       "Fly fishing out in nature is another source of healing for me.",
     ],
+    storyLink: "The story behind it →",
   },
   about: {
     kicker: "About",
