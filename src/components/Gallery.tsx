@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { withBasePath } from "@/lib/basePath";
 import type { GalleryData, GalleryPhoto } from "@/lib/gallery";
 import type { Dictionary } from "@/dictionaries/types";
@@ -39,6 +39,37 @@ function toColumns(photos: GalleryPhoto[], count: number) {
     shortest.height += photo.height / photo.width;
   });
   return columns.map((column) => column.items);
+}
+
+// Without a hover-capable pointer the grayscale grid would never show color,
+// so the thumbnail inside the middle ~30% of the viewport turns to color.
+function Thumb({ photo }: { photo: GalleryPhoto }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [centered, setCentered] = useState(false);
+
+  useEffect(() => {
+    const image = ref.current;
+    if (!image || !window.matchMedia("(hover: none)").matches) return;
+    const observer = new IntersectionObserver(
+      (entries) => setCentered(entries[entries.length - 1].isIntersecting),
+      { rootMargin: "-35% 0px -35% 0px" },
+    );
+    observer.observe(image);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <img
+      ref={ref}
+      src={withBasePath(photo.thumb ?? photo.src)}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      data-centered={centered}
+      className="w-full grayscale object-cover transition-all duration-500 hover:scale-105 hover:grayscale-0 [@media(hover:none)]:duration-700 [@media(hover:none)]:data-[centered=true]:grayscale-0"
+    />
+  );
 }
 
 export default function Gallery({
@@ -106,7 +137,7 @@ export default function Gallery({
         {dict.kicker}
       </p>
       {data.categories.length > 0 && (
-        <div className="mx-auto mb-8 flex w-4/5 flex-wrap gap-x-5 gap-y-2">
+        <div className="mx-auto mb-8 flex w-full flex-wrap sm:w-4/5 gap-x-5 gap-y-2">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -128,7 +159,7 @@ export default function Gallery({
           ))}
         </div>
       )}
-      <div className="mx-auto flex w-4/5 items-start gap-3 sm:gap-4">
+      <div className="mx-auto flex w-full items-start sm:w-4/5 gap-3 sm:gap-4">
         {toColumns(visiblePhotos, columnCount).map((column, columnIndex) => (
           <div key={columnIndex} className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-4">
             {column.map(({ photo, index }) => (
@@ -138,14 +169,7 @@ export default function Gallery({
                 onClick={() => setActiveIndex(index)}
                 className="block w-full overflow-hidden rounded-sm"
               >
-                <img
-                  src={withBasePath(photo.thumb ?? photo.src)}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  className="w-full grayscale object-cover transition-all duration-500 hover:scale-105 hover:grayscale-0"
-                />
+                <Thumb photo={photo} />
               </button>
             ))}
           </div>
