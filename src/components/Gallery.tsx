@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { withBasePath } from "@/lib/basePath";
+import { OPEN_PHOTO_EVENT } from "@/lib/openPhoto";
 import type { GalleryData, GalleryPhoto } from "@/lib/gallery";
 import type { Dictionary } from "@/dictionaries/types";
 
@@ -88,6 +89,19 @@ export default function Gallery({
       document.body.style.overflow = "";
     };
   }, [activeIndex, close, showNext, showPrev]);
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const index = data.photos.findIndex(
+        (photo) => photo.src === (event as CustomEvent<string>).detail,
+      );
+      if (index === -1) return;
+      setActiveCategory(ALL);
+      setActiveIndex(index);
+    };
+    window.addEventListener(OPEN_PHOTO_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_PHOTO_EVENT, onOpen);
+  }, [data.photos]);
 
   const active = activeIndex === null ? null : photos[activeIndex];
 

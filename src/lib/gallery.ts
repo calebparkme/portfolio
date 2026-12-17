@@ -11,6 +11,7 @@ export type GalleryPhoto = {
   alt: string;
   caption?: string;
   permalink?: string;
+  timestamp?: string;
 };
 
 export type GalleryCategory = {
@@ -49,6 +50,20 @@ function localizePost(post: InstagramPost, locale: Locale): InstagramPost {
     alt: post.altEn ?? post.alt,
     caption: post.captionEn ?? post.caption,
   };
+}
+
+// A post must have at least this many characters of its own writing to get
+// the Story section; judged on the original caption so both locales show
+// the same post.
+const STORY_MIN_LENGTH = 120;
+
+// The newest Instagram post with a long caption, or null (including when
+// there is no Instagram data and the bundled photos are used).
+export function getStoryPost(locale: Locale): GalleryPhoto | null {
+  const newest = readInstagramPosts()
+    .sort((a, b) => b.timestamp.localeCompare(a.timestamp))
+    .find((post) => (post.caption ?? "").length >= STORY_MIN_LENGTH);
+  return newest ? localizePost(newest, locale) : null;
 }
 
 // Runs at build time (static export). Groups Instagram photos by the first

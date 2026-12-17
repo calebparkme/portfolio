@@ -29,6 +29,7 @@ const ko: Dictionary = {
       "자연의 아름다움과 풍성함을 렌즈에 담길 좋아합니다.",
       "자연과 함께하는 플라이 낚시는 제게 있어 또 다른 힐링 포인트입니다.",
     ],
+    storyLink: "이 사진의 이야기 →",
   },
   about: {
     kicker: "About",
@@ -41,6 +42,10 @@ const ko: Dictionary = {
       "단지 나에게 소리로, 모양으로 말을 걸어오는 모든 것들과 소통을 하고 교감을 가지려 노력합니다.",
       "그리고 그것들을 기록합니다.",
     ],
+  },
+  story: {
+    kicker: "Story",
+    viewOnInstagram: "인스타그램에서 보기",
   },
   gallery: {
     kicker: "Gallery",
