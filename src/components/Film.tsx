@@ -1,16 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { withBasePath } from "@/lib/basePath";
 import type { Dictionary } from "@/dictionaries/types";
 
 const VIDEO_ID = "aKJavv4yyfw";
 
 // The iframe mounts only after a press, so the page makes no YouTube request
-// on load; youtube-nocookie.com keeps the player from setting cookies until
-// then as well.
+// on load; youtube-nocookie.com is YouTube's privacy-enhanced embed domain.
 export default function Film({ dict }: { dict: Dictionary["film"] }) {
   const [playing, setPlaying] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  // The pressed button unmounts; without this, keyboard focus drops to the page.
+  useEffect(() => {
+    if (playing) frameRef.current?.focus();
+  }, [playing]);
 
   return (
     <section id="film" className="mx-auto max-w-6xl px-6 pb-24 sm:px-10 sm:pb-32">
@@ -21,6 +26,7 @@ export default function Film({ dict }: { dict: Dictionary["film"] }) {
         <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-neutral-100">
           {playing ? (
             <iframe
+              ref={frameRef}
               src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0`}
               title={dict.title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
